@@ -39,4 +39,5 @@ BOOST_AUTO_TEST_CASE(ribi_caesarcipher_menudialog_test)
   //Incorrect runs
   BOOST_CHECK_EQUAL(d.Execute( {"CaesarCipher" } ), 1);
   BOOST_CHECK_EQUAL(d.Execute( {"CaesarCipher", "-k", "no_number", "--text", "HELLOWORLD", "-s" } ), 1);
+  BOOST_CHECK_EQUAL(d.Execute( {"CaesarCipher", "-k", "1" } ), 1);
 }

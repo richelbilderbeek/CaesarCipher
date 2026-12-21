@@ -71,3 +71,9 @@ BOOST_AUTO_TEST_CASE(ribi_caesarcipher_test)
     }
   }
 }
+
+BOOST_AUTO_TEST_CASE(ribi_caesarcipher_version)
+{
+  BOOST_CHECK(!ribi::CaesarCipher::GetVersion().empty());
+  BOOST_CHECK(!ribi::CaesarCipher::GetVersionHistory().empty());
+}

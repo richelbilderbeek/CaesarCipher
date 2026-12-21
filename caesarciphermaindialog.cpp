@@ -62,6 +62,7 @@ void ribi::CaesarCipherMainDialog::SetEncryptedText(const std::string& s) noexce
 void ribi::CaesarCipherMainDialog::SetKey(const int i) noexcept
 {
   m_caesarcipher.reset(new CaesarCipher(i));
+  m_key = i;
 }
 
 void ribi::CaesarCipherMainDialog::SetPlainText(const std::string& s) noexcept

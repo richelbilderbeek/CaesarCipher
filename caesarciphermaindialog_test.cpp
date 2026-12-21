@@ -34,3 +34,24 @@ BOOST_AUTO_TEST_CASE(ribi_caesarcipher_maindialog_test)
   const std::string deencrypted = d.GetPlainText();
   BOOST_CHECK_EQUAL(s, deencrypted);
 }
+
+BOOST_AUTO_TEST_CASE(ribi_caesarcipher_maindialog_get_key)
+{
+  ribi::CaesarCipherMainDialog d(3);
+  BOOST_CHECK_EQUAL(d.GetKey(), 3);
+  d.SetKey(5);
+  BOOST_CHECK_EQUAL(d.GetKey(), 5);
+  d.SetPlainText("abc");
+  BOOST_CHECK_EQUAL(d.GetPlainText(), "abc");
+}
+
+BOOST_AUTO_TEST_CASE(ribi_caesarcipher_maindialog_unclean_text)
+{
+  ribi::CaesarCipherMainDialog d;
+  d.SetPlainText("NOT CLEAN");
+  d.Encrypt();
+  BOOST_CHECK(d.GetEncryptedText().find("ERROR") != std::string::npos);
+  d.SetEncryptedText("NOT CLEAN");
+  d.Deencrypt();
+  BOOST_CHECK(d.GetPlainText().find("ERROR") != std::string::npos);
+}

@@ -91,12 +91,6 @@ char ribi::CaesarCipher::Deencrypt(const char c, const int d) const noexcept
 
 std::string ribi::CaesarCipher::Encrypt(std::string s) const noexcept
 {
-  #ifndef NDEBUG
-  if(!IsClean(s))
-  {
-    TRACE("BREAK");
-  }
-  #endif
   assert(IsClean(s));
   for (auto& c:s)
   {

@@ -10,5 +10,5 @@ bool initialise() { return true; }
 int main(int argc, char* argv[])
 {
   QApplication a(argc, argv);
-  ::boost::unit_test::unit_test_main(&initialise, argc, argv);
+  return ::boost::unit_test::unit_test_main(&initialise, argc, argv);
 }
