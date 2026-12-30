@@ -7,3 +7,8 @@ codecov
 decrypt
 gplv
 io
+CI
+GoatCounter
+Zensical
+ID
+GPL
